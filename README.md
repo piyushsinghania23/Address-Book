@@ -66,13 +66,37 @@ Run the test suite:
 ./tests/addressbook-tests
 ```
 
+## Run The Flask Web App
+
+Install the Python dependency:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+Start the web app on a custom port:
+
+```bash
+python3 webapp/app.py --host 127.0.0.1 --port 5001
+```
+
+You can change `5001` to any free port such as `8080`.
+
+Use a custom SQLite file if you want the web app to keep its own data:
+
+```bash
+python3 webapp/app.py --port 8080 --db ./webapp/contacts.sqlite
+```
+
 ## Data Storage
 
-The application stores data in an SQLite database named `contacts.sqlite` under the Qt application data directory. On Debian this typically resolves to:
+The Qt desktop application stores data in an SQLite database named `contacts.sqlite` under the Qt application data directory. On Debian this typically resolves to:
 
 ```text
 ~/.local/share/Assignment/AddressBookManagement/contacts.sqlite
 ```
+
+The Flask app uses `webapp/contacts.sqlite` by default unless you pass `--db`.
 
 ## Validation Rules
 

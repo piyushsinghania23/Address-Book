@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Address Book Web App</title>
+    <style>
+      :root {
+        --bg: #f3efe7;
+        --panel: #fffdf9;
+        --ink: #1f2933;
+        --muted: #6b7280;
+        --accent: #0f766e;
+        --accent-dark: #115e59;
+        --danger: #b91c1c;
+        --border: #d6d3d1;
+        --success-bg: #dcfce7;
+        --success-ink: #166534;
+        --error-bg: #fee2e2;
+        --error-ink: #991b1b;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 32%),
+          linear-gradient(180deg, #f9f7f2 0%, var(--bg) 100%);
+        color: var(--ink);
+      }
+
+      .page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2.2rem;
+      }
+
+      .subtitle {
+        margin: 0 0 24px;
+        color: var(--muted);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      }
+
+      .panel h2 {
+        margin-top: 0;
+        margin-bottom: 14px;
+      }
+
+      .flash-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 18px;
+      }
+
+      .flash {
+        padding: 12px 14px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+      }
+
+      .flash.success {
+        background: var(--success-bg);
+        color: var(--success-ink);
+      }
+
+      .flash.error {
+        background: var(--error-bg);
+        color: var(--error-ink);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th, td {
+        text-align: left;
+        padding: 12px 10px;
+        border-bottom: 1px solid #ece7df;
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--muted);
+        font-size: 0.88rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      form.inline {
+        display: inline;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      input {
+        width: 100%;
+        margin-top: 6px;
+        padding: 11px 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font: inherit;
+        background: #fff;
+      }
+
+      .button-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+
+      button,
+      .button-link {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      button.primary,
+      .button-link.primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      button.primary:hover,
+      .button-link.primary:hover {
+        background: var(--accent-dark);
+      }
+
+      button.secondary,
+      .button-link.secondary {
+        background: #e7e5e4;
+        color: var(--ink);
+      }
+
+      button.danger {
+        background: #fee2e2;
+        color: var(--danger);
+      }
+
+      .empty-state {
+        padding: 22px 10px 8px;
+        color: var(--muted);
+      }
+
+      .meta {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
