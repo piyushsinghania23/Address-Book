@@ -1,0 +1,12 @@
+*.o
+*.obj
+*.moc
+*.qrc.depends
+*.moc.cpp
+Makefile
+.qmake.stash
+
+src/addressbook-management
+tests/addressbook-tests
+
+build/
