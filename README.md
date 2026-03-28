@@ -1,31 +1,38 @@
 # Address Book Management
 
-Simple Qt Widgets address book application built with C++ and `qmake`. It stores contacts in SQLite, lists them on startup, and supports adding, editing, and deleting contacts.
+Address Book Management is a small contact manager with two interfaces backed by SQLite:
 
-## Features
+- A Qt Widgets desktop app built with C++
+- A lightweight Flask web app for browser-based access
 
-- Contact fields: name, mobile, email address, birthday
-- Persistent storage with SQLite
-- Startup view shows all saved contacts
-- Modal add and edit dialog with validation
-- Delete confirmation to prevent accidental removal
-- Unit tests for repository CRUD and validation behavior
-- GitHub Actions workflow for Debian/Ubuntu builds
+Both experiences support creating, updating, listing, and deleting contacts while enforcing the same core validation rules.
 
-## Tech Stack
+## Highlights
 
-- Qt Widgets
-- Qt SQL with SQLite
+- Store contacts with name, mobile number, email address, and birthday
+- Persist data locally with SQLite
+- Manage contacts from either a desktop UI or a simple web interface
+- Validate input before saving invalid records
+- Run automated tests for repository and validation behavior
+- Use the included GitHub Actions workflow for Ubuntu-based CI
+
+## Stack
+
+- C++ with Qt Widgets and Qt SQL
+- SQLite
 - `qmake`
 - Qt Test
+- Python with Flask
 
-## Project Layout
+## Repository Layout
 
 ```text
 .
+|-- .github/workflows/ci.yml
 |-- addressbook-management.pro
+|-- requirements.txt
 |-- src/
-|   |-- src.pro
+|   |-- main.cpp
 |   |-- mainwindow.*
 |   |-- contactdialog.*
 |   |-- contactmodel.*
@@ -35,96 +42,83 @@ Simple Qt Widgets address book application built with C++ and `qmake`. It stores
 |-- tests/
 |   |-- tests.pro
 |   `-- tst_contactrepository.cpp
-`-- .github/workflows/ci.yml
+`-- webapp/
+    |-- app.py
+    `-- templates/
 ```
 
-## Build On Debian GNU/Linux
+## Desktop App Setup
 
-Install dependencies:
+### Install dependencies on Debian or Ubuntu
 
 ```bash
 sudo apt update
 sudo apt install -y build-essential qtbase5-dev qtbase5-dev-tools libqt5sql5-sqlite
 ```
 
-Generate Makefiles and build:
+### Build
 
 ```bash
 qmake addressbook-management.pro
 make -j"$(nproc)"
 ```
 
-Run the desktop application:
+### Run
 
 ```bash
 ./src/addressbook-management
 ```
 
-Run the test suite:
+### Run tests
 
 ```bash
 ./tests/addressbook-tests
 ```
 
-## Run The Flask Web App
+## Web App Setup
 
-Install the Python dependency:
+Install Python dependencies:
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-Start the web app on a custom port:
+Start the Flask app:
 
 ```bash
 python3 webapp/app.py --host 127.0.0.1 --port 5001
 ```
 
-You can change `5001` to any free port such as `8080`.
+Open `http://127.0.0.1:5001` in your browser.
 
-Use a custom SQLite file if you want the web app to keep its own data:
+Use a different port or database file if needed:
 
 ```bash
 python3 webapp/app.py --port 8080 --db ./webapp/contacts.sqlite
 ```
 
+## Validation Rules
+
+- Name is required
+- Mobile numbers may contain digits, spaces, dashes, and an optional leading `+`
+- Email addresses must match a standard format
+- Birthdays must be valid dates and cannot be in the future
+
 ## Data Storage
 
-The Qt desktop application stores data in an SQLite database named `contacts.sqlite` under the Qt application data directory. On Debian this typically resolves to:
+The Qt desktop application stores its SQLite database in the Qt application data directory. On Debian-based systems, that is typically:
 
 ```text
 ~/.local/share/Assignment/AddressBookManagement/contacts.sqlite
 ```
 
-The Flask app uses `webapp/contacts.sqlite` by default unless you pass `--db`.
+The Flask app uses `webapp/contacts.sqlite` by default unless `--db` is provided.
 
-## Validation Rules
+## Continuous Integration
 
-- Name cannot be empty
-- Mobile number allows digits, spaces, dashes, and an optional leading `+`
-- Email address must match a standard email structure
-- Birthday cannot be in the future
+GitHub Actions builds the Qt project and runs the test suite on Ubuntu for pushes to `main` and for pull requests.
 
-## UI Notes
+## GitHub-Friendly Notes
 
-- The main window lists all contacts in a table immediately on launch
-- `Add` opens a blank form
-- `Edit` opens the selected contact in the same form
-- `Delete` asks for confirmation before removal
-- Double-clicking a row opens the edit dialog
-
-## CI
-
-The repository includes a GitHub Actions workflow that builds the app and runs tests on Ubuntu.
-
-## GitHub Publishing
-
-To publish from a machine with GitHub access:
-
-```bash
-git init
-git add .
-git commit -m "Initial Qt address book application"
-git remote add origin <your-github-repo-url>
-git push -u origin main
-```
+- Generated Python cache files and the local Flask SQLite database are ignored by Git
+- The desktop binary and test binary are also excluded from version control

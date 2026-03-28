@@ -12,3 +12,11 @@ tests/addressbook-tests
 build/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+env/
+
+webapp/contacts.sqlite
