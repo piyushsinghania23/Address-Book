@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: addressbook-management
+    env: python
+    plan: starter
+    rootDir: .
+    buildCommand: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+    startCommand: python -m gunicorn --chdir webapp wsgi:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/contacts.sqlite
+    disk:
+      name: addressbook-data
+      mountPath: /var/data
+      sizeGB: 1
